@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Alzzy ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 520px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+      z-index: 2;
+    }
+
+    h1 { color: #ff4d6d; }
+
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .heart {
+      font-size: 30px;
+      animation: beat 1s infinite;
+      color: #ff4d6d;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ff4d6d;
+    }
+
+    .date {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #888;
+    }
+
+    button, input {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ff1e4d; }
+
+    input {
+      border: 1px solid #ccc;
+      width: 200px;
+      text-align: center;
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: rgba(255, 77, 109, 0.7);
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="center" id="lockScreen">
+  <div class="card">
+    <h1>Enter Password 💌</h1>
+    <input type="password" id="password" placeholder="Enter here...">
+    <br>
+    <button onclick="checkPassword()">Unlock ❤️</button>
+  </div>
+</div>
+
+<div class="center" id="mainContent" style="display:none;">
+  <div class="card">
+    <div class="date">Monthsary: 12-24-25 💞</div>
+    <h1>Hi Alzzy ❤️</h1>
+    <p id="message">
+      From the moment I met you, everything in my life started to feel different in the best way possible. Hindi ko ma-explain kung paano mo nagawang gawing mas magaan at mas meaningful yung bawat araw ko. You brought a kind of happiness na hindi ko alam na kulang pala sa akin before.
+      
+      Every laugh we share, every small moment, even yung simpleng usapan natin, sobrang importante sa akin. Kahit minsan walang big deal na nangyayari, basta kasama kita or kausap kita, okay na ako.
+      
+      No matter how far we are or what challenges come our way, gusto kong malaman mo na hindi nagbabago yung feelings ko. You’re not just someone I love, ikaw yung pinipili ko araw araw, kahit anong mangyari.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <button onclick="nextMessage()">Click Me 💌</button>
+
+    <div class="signature">Your one and only, Sab</div>
+  </div>
+</div>
+
+<script>
+  const correctPassword = "122425";
+
+  function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("mainContent").style.display = "flex";
+      startHearts();
+    } else {
+      alert("Wrong password 💔");
+    }
+  }
+
+  const messages = [
+    "I love you more than words can explain, and kahit anong sabihin ko, parang kulang pa rin para maipakita kung gaano ka ka-importante sa akin. You’ve become such a big part of my life, and honestly, hindi ko na ma-imagine yung days ko na wala ka.",
+
+    "You’re my favorite person in this entire world. Ikaw yung una kong naiisip pag gising ko, at ikaw din yung nami-miss ko bago ako matulog. You have this way of making everything feel okay, kahit sobrang hirap ng araw.",
+
+    "Even when we’re far apart, tandaan mo na lagi kang nasa puso ko. Distance won’t change anything, kung hindi, mas lalo lang kitang naa-appreciate at mas lalo kitang gustong makita ulit.",
+
+    "Thank you for being you. Salamat sa pagiging understanding, sa patience mo, sa love mo, at sa lahat ng bagay na nagpapaspecial sa’yo. Sobrang swerte ko na ikaw yung kasama ko.",
+
+    "No matter where life takes us, kahit anong mangyari, pipiliin pa rin kita. Sa lahat ng bagay, sa lahat ng pagkakataon, ikaw at ikaw pa rin ❤️"
+  ];
+
+  let index = 0;
+
+  function nextMessage() {
+    document.getElementById("message").innerText = messages[index];
+    index = (index + 1) % messages.length;
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
